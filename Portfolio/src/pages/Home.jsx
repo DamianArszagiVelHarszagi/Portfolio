@@ -3,9 +3,9 @@ import { motion } from "framer-motion";
 import FeaturedProject from "../components/FeaturedProject";
 import HeroTiles from "../components/HeroTiles";
 import styles from "./Home.module.css";
-import tankcalcPoster from "../assets/posters/tankcalc poster.png";
-import directorDnaPoster from "../assets/posters/director dna poster.png";
-import ingArenaPoster from "../assets/posters/ING arena poster.png";
+import tankcalcPoster from "../assets/posters/ReadyCover_Tankcalc.webp";
+import directorDnaPoster from "../assets/posters/ReadyCover_Directordna.webp";
+import ingArenaPoster from "../assets/posters/ReadyCover_INGArena.webp";
 
 const FEATURED_SLUG = "ing-arena";
 
@@ -72,7 +72,9 @@ export default function Home() {
 
 	if (projects) {
 		featured = projects.find((p) => p.slug === FEATURED_SLUG);
-		heroProjects = HERO_SLUGS.map((slug) => projects.find((p) => p.slug === slug));
+		heroProjects = HERO_SLUGS.map((slug) =>
+			projects.find((p) => p.slug === slug),
+		);
 	}
 
 	return (
