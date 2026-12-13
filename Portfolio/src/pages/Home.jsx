@@ -1,21 +1,16 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import FeaturedProject from "../components/FeaturedProject";
 import HeroTiles from "../components/HeroTiles";
+import POSTERS from "../posters";
 import styles from "./Home.module.css";
-import tankcalcPoster from "../assets/posters/ReadyCover_Tankcalc.webp";
-import directorDnaPoster from "../assets/posters/ReadyCover_Directordna.webp";
-import ingArenaPoster from "../assets/posters/ReadyCover_INGArena.webp";
 
 const FEATURED_SLUG = "ing-arena";
 
 const HERO_SLUGS = ["tankcalc", "director-dna", "ing-arena"];
 
-const POSTERS = {
-	tankcalc: tankcalcPoster,
-	"director-dna": directorDnaPoster,
-	"ing-arena": ingArenaPoster,
-};
+const WORK_COUNT = 8;
 
 const SKILLS = ["React", "Laravel", "Tailwind CSS", "Motion"];
 
@@ -69,12 +64,15 @@ export default function Home() {
 
 	let featured = null;
 	let heroProjects = null;
+	let workProjects = null;
 
 	if (projects) {
 		featured = projects.find((p) => p.slug === FEATURED_SLUG);
 		heroProjects = HERO_SLUGS.map((slug) =>
 			projects.find((p) => p.slug === slug),
 		);
+		const otherProjects = projects.filter((p) => p.slug !== FEATURED_SLUG);
+		workProjects = otherProjects.slice(0, WORK_COUNT);
 	}
 
 	return (
@@ -135,6 +133,33 @@ export default function Home() {
 						</li>
 					))}
 				</motion.ul>
+			</section>
+
+			<section className={styles.section}>
+				<h2 className={styles.sectionLabel}>Work</h2>
+				{workProjects && (
+					<motion.ul className={styles.work} {...reveal}>
+						{workProjects.map((project) => (
+							<li key={project.slug}>
+								<Link to={`/works/${project.slug}`} className={styles.workLink}>
+									<div className={styles.workCover}>
+										<img
+											src={project.poster || project.image}
+											alt=""
+											className={styles.workImage}
+											loading="lazy"
+											decoding="async"
+										/>
+									</div>
+									<h3 className={styles.workTitle}>{project.title}</h3>
+								</Link>
+							</li>
+						))}
+					</motion.ul>
+				)}
+				<Link to="/works" className={styles.allWork}>
+					All work <span>{"→"}</span>
+				</Link>
 			</section>
 		</>
 	);
