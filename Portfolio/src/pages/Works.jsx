@@ -52,6 +52,14 @@ export default function Works({ categoryKey }) {
 		? allProjects.filter((project) => inGroup(project, group.key))
 		: null;
 
+	const tabs = TECHNOLOGY_GROUPS.map((tab) => {
+		let count = null;
+		if (allProjects) {
+			count = allProjects.filter((project) => inGroup(project, tab.key)).length;
+		}
+		return { ...tab, count };
+	});
+
 	return (
 		<section className={styles.page}>
 			<title>{`${group.label} Projects | Damian Arszagi`}</title>
@@ -62,7 +70,7 @@ export default function Works({ categoryKey }) {
 					text={`${group.label} Projects`}
 					className={styles.title}
 				/>
-				<FilterBar tabs={TECHNOLOGY_GROUPS} />
+				<FilterBar tabs={tabs} />
 			</header>
 
 			<ProjectsGrid projects={projects} />

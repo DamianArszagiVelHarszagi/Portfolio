@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Tags from "./Tags";
+import POSTERS from "../posters";
 import styles from "./ProjectCard.module.css";
 
 function GitHubIcon() {
@@ -12,9 +13,9 @@ function GitHubIcon() {
 }
 
 export default function ProjectCard({ project, index }) {
-	const number = String(index + 1).padStart(2, "0");
 	const externalUrl = project.github_url || project.live_url;
-	const delay = index % 2 === 1 ? 0.1 : 0;
+	const cover = POSTERS[project.slug] || project.image;
+	const delay = (index % 4) * 0.08;
 
 	return (
 		<motion.article
@@ -24,18 +25,29 @@ export default function ProjectCard({ project, index }) {
 			viewport={{ once: true, amount: 0.2 }}
 			transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay }}
 		>
-			<div className={styles.meta}>
-				<span className={styles.number}>{number}</span>
-				<span className={styles.line} />
-				<span className={styles.category}>{project.category}</span>
+			<Link
+				to={`/works/${project.slug}`}
+				className={styles.cardLink}
+				aria-label={`View project ${project.title}`}
+			/>
+
+			<div className={styles.media}>
+				<div className={styles.cover}>
+					{cover && (
+						<img
+							src={cover}
+							alt=""
+							className={styles.coverImage}
+							loading="lazy"
+							decoding="async"
+						/>
+					)}
+				</div>
+				<p className={styles.description}>{project.description}</p>
 			</div>
 
-			<div className={styles.titleRow}>
-				<h2 className={styles.title}>
-					<Link to={`/works/${project.slug}`} className={styles.cardLink}>
-						{project.title}
-					</Link>
-				</h2>
+			<div className={styles.info}>
+				<p className={styles.category}>{project.category}</p>
 
 				{externalUrl && (
 					<a
@@ -43,6 +55,11 @@ export default function ProjectCard({ project, index }) {
 						target="_blank"
 						rel="noreferrer"
 						className={styles.pill}
+						aria-label={
+							project.github_url
+								? `GitHub repository of ${project.title}`
+								: `Live site of ${project.title}`
+						}
 					>
 						{project.github_url ? (
 							<>
@@ -50,24 +67,10 @@ export default function ProjectCard({ project, index }) {
 								GitHub
 							</>
 						) : (
-							"↗Live site"
+							<>Live site {"↗"}</>
 						)}
 					</a>
 				)}
-			</div>
-
-			<div className={styles.frame}>
-				<div className={styles.panel}>
-					<p className={styles.description}>{project.description}</p>
-					<div className={styles.mockup}>
-						<img
-							src={project.image}
-							alt={project.alt || project.title}
-							loading="lazy"
-							decoding="async"
-						/>
-					</div>
-				</div>
 			</div>
 
 			<Tags items={project.tools} className={styles.tags} />

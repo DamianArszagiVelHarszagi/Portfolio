@@ -1,20 +1,21 @@
 .bar {
 	display: flex;
-	gap: 24px;
+	gap: 40px;
+	border-bottom: 1px solid rgba(245, 245, 245, 0.12);
 }
 
 .tab {
 	position: relative;
-	padding: 4px 0 8px;
-	font-size: 13px;
-	letter-spacing: 0.14em;
+	display: inline-flex;
+	align-items: baseline;
+	gap: 8px;
+	min-height: 44px;
+	padding: 10px 0 14px;
+	font-size: 16px;
+	letter-spacing: 0.2em;
 	text-transform: uppercase;
-	color: rgba(245, 245, 245, 0.55);
+	color: rgba(245, 245, 245, 0.6);
 	transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.tab:last-child {
-	margin-left: auto;
 }
 
 .tab:hover,
@@ -23,15 +24,33 @@
 }
 
 .tab:focus-visible {
-	outline: 1px solid whitesmoke;
+	outline: 2px solid whitesmoke;
 	outline-offset: 4px;
+}
+
+.count {
+	font-size: 12px;
+	letter-spacing: 0.05em;
+	font-variant-numeric: tabular-nums;
+	color: rgba(245, 245, 245, 0.6);
 }
 
 .underline {
 	position: absolute;
 	left: 0;
 	right: 0;
-	bottom: 0;
+	bottom: -1px;
 	height: 1px;
 	background: whitesmoke;
+}
+
+@media (max-width: 560px) {
+	.bar {
+		gap: 24px;
+	}
+
+	.tab {
+		font-size: 14px;
+		letter-spacing: 0.16em;
+	}
 }

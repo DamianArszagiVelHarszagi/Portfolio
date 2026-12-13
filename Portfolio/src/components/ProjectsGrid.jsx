@@ -5,11 +5,10 @@ export default function ProjectsGrid({ projects }) {
 	if (!projects) {
 		return (
 			<div className={styles.grid}>
-				{[0, 1].map((i) => (
+				{[0, 1, 2, 3].map((i) => (
 					<div key={i} className={styles.skeleton}>
-						<span className={styles.skeletonLine} />
-						<span className={styles.skeletonTitle} />
 						<span className={styles.skeletonPanel} />
+						<span className={styles.skeletonLine} />
 					</div>
 				))}
 			</div>
