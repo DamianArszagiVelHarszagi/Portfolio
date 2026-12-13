@@ -1,7 +1,7 @@
 .bar {
 	display: flex;
-	gap: 40px;
-	border-bottom: 1px solid rgba(245, 245, 245, 0.12);
+	gap: 48px;
+	border-bottom: 1px solid rgba(245, 245, 245, 0.16);
 }
 
 .tab {
@@ -9,12 +9,12 @@
 	display: inline-flex;
 	align-items: baseline;
 	gap: 8px;
-	min-height: 44px;
-	padding: 10px 0 14px;
+	min-height: 48px;
+	padding: 12px 0 16px;
 	font-size: 16px;
 	letter-spacing: 0.2em;
 	text-transform: uppercase;
-	color: rgba(245, 245, 245, 0.6);
+	color: rgba(245, 245, 245, 0.55);
 	transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -32,7 +32,7 @@
 	font-size: 12px;
 	letter-spacing: 0.05em;
 	font-variant-numeric: tabular-nums;
-	color: rgba(245, 245, 245, 0.6);
+	color: rgba(245, 245, 245, 0.55);
 }
 
 .underline {
@@ -40,13 +40,13 @@
 	left: 0;
 	right: 0;
 	bottom: -1px;
-	height: 1px;
+	height: 2px;
 	background: whitesmoke;
 }
 
 @media (max-width: 560px) {
 	.bar {
-		gap: 24px;
+		gap: 28px;
 	}
 
 	.tab {

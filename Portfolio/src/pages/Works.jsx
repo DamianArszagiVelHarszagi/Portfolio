@@ -21,7 +21,7 @@ const TECHNOLOGY_GROUPS = [
 	},
 	{
 		key: "others",
-		label: "Others",
+		label: "Other",
 		path: "/works/others",
 		description:
 			"Other projects by Damian Arszagi, from a Vue.js and Spring Boot management app to client websites and interactive Node.js maps.",
