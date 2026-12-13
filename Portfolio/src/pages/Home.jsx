@@ -10,7 +10,7 @@ const FEATURED_SLUG = "ing-arena";
 
 const HERO_SLUGS = ["tankcalc", "director-dna", "ing-arena"];
 
-const WORK_COUNT = 8;
+const WORK_COUNT = 3;
 
 const SKILLS = ["React", "Laravel", "Tailwind CSS", "Motion"];
 
@@ -140,8 +140,12 @@ export default function Home() {
 				{workProjects && (
 					<motion.ul className={styles.work} {...reveal}>
 						{workProjects.map((project) => (
-							<li key={project.slug}>
-								<Link to={`/works/${project.slug}`} className={styles.workLink}>
+							<li key={project.slug} className={styles.workItem}>
+								<Link
+									to={`/works/${project.slug}`}
+									className={styles.workLink}
+									aria-label={project.title}
+								>
 									<div className={styles.workCover}>
 										<img
 											src={project.poster || project.image}
@@ -151,7 +155,6 @@ export default function Home() {
 											decoding="async"
 										/>
 									</div>
-									<h3 className={styles.workTitle}>{project.title}</h3>
 								</Link>
 							</li>
 						))}

@@ -99,10 +99,13 @@
 }
 
 .work {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 56px 32px;
+	display: flex;
+	gap: 175px;
 	list-style: none;
+}
+
+.workItem {
+	width: 22%;
 }
 
 .workLink {
@@ -134,16 +137,6 @@
 	transform: scale(1.04);
 }
 
-.workTitle {
-	margin-top: 18px;
-	font-size: 15px;
-	font-weight: 400;
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
-	color: rgba(245, 245, 245, 0.7);
-	transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 .workLink:hover .workTitle,
 .workLink:focus-visible .workTitle {
 	color: whitesmoke;
@@ -151,6 +144,7 @@
 
 .allWork {
 	display: inline-block;
+
 	margin-top: 72px;
 	font-size: 13px;
 	letter-spacing: 0.3em;
@@ -201,8 +195,8 @@
 		white-space: normal;
 	}
 
-	.work {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+	.workItem {
+		width: 30%;
 	}
 }
 
@@ -239,7 +233,7 @@
 	}
 
 	.work {
-		gap: 40px 16px;
+		gap: 16px;
 	}
 
 	.workCover {
