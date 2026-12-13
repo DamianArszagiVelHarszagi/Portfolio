@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Project;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -44,7 +45,16 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+function createProject(array $attributes = []): Project
 {
-    // ..
+    $defaults = [
+        'slug' => 'tankcalc',
+        'title' => 'TankCalc',
+        'category' => 'Personal Project',
+        'description' => 'Route calculator.',
+        'tools' => ['React.js'],
+        'position' => 1,
+    ];
+
+    return Project::create(array_merge($defaults, $attributes));
 }

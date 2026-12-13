@@ -5,8 +5,9 @@ namespace App\Filament\Resources\Projects\Schemas;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
 class ProjectForm
@@ -16,7 +17,8 @@ class ProjectForm
         return $schema
             ->components([
                 TextInput::make('slug')
-                    ->required(),
+                    ->required()
+                    ->unique(ignoreRecord: true),
                 TextInput::make('title')
                     ->required(),
                 Select::make('category')
@@ -55,6 +57,28 @@ class ProjectForm
                     ->required()
                     ->numeric()
                     ->default(0),
+                Section::make('Case study')
+                    ->description('Optional. The project page only shows this section when at least one field is filled in.')
+                    ->columnSpanFull()
+                    ->schema([
+                        Textarea::make('idea')
+                            ->rows(5),
+                        Textarea::make('mission')
+                            ->rows(5),
+                        Textarea::make('result')
+                            ->rows(7),
+                    ]),
+                Section::make('Gallery')
+                    ->description('Photos shown on the project page, in this order.')
+                    ->columnSpanFull()
+                    ->schema([
+                        FileUpload::make('gallery')
+                            ->image()
+                            ->multiple()
+                            ->reorderable()
+                            ->disk('public')
+                            ->directory('works/gallery'),
+                    ]),
             ]);
     }
 }
