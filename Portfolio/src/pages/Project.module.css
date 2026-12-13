@@ -29,12 +29,6 @@
 	border-color: whitesmoke;
 }
 
-.counter {
-	font-size: 22px;
-	font-weight: 400;
-	letter-spacing: 0.28em;
-}
-
 .title {
 	font-size: 65px;
 	font-weight: 300;
@@ -206,10 +200,6 @@
 
 	.topBar {
 		margin-bottom: 48px;
-	}
-
-	.counter {
-		font-size: 17px;
 	}
 
 	.subtitle {

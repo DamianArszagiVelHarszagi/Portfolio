@@ -44,8 +44,6 @@ export default function Project() {
 	const group = GROUPS[getGroup(project)];
 	const sameGroup = projects.filter((p) => getGroup(p) === getGroup(project));
 	const position = sameGroup.indexOf(project);
-	const number = String(position + 1).padStart(2, "0");
-	const count = String(sameGroup.length).padStart(2, "0");
 	const next = sameGroup[(position + 1) % sameGroup.length];
 
 	return (
@@ -57,9 +55,6 @@ export default function Project() {
 				<Link to={group.path} className={styles.back}>
 					{"←"} Works
 				</Link>
-				<p className={styles.counter}>
-					[ {number} / {count} ]
-				</p>
 			</div>
 
 			<AnimatedTitle text={project.title} className={styles.title} />
