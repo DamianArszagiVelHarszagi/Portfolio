@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import AnimatedTitle from "../components/AnimatedTitle";
+import CaseStudy from "../components/CaseStudy";
 import Tags from "../components/Tags";
 import POSTERS from "../posters";
 import styles from "./Project.module.css";
@@ -9,7 +10,7 @@ import styles from "./Project.module.css";
 const GROUPS = {
 	react: { label: "React", path: "/works/react" },
 	laravel: { label: "Laravel", path: "/works/laravel" },
-	others: { label: "Others", path: "/works/others" },
+	others: { label: "Other", path: "/works/others" },
 };
 
 function getGroup(project) {
@@ -127,6 +128,8 @@ export default function Project() {
 					</section>
 				</div>
 			</motion.div>
+
+			<CaseStudy project={project} />
 
 			{next !== project && (
 				<Link to={`/works/${next.slug}`} className={styles.next}>

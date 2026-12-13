@@ -27,30 +27,16 @@ function validFormData(array $overrides = []): array
     return array_merge($data, $overrides);
 }
 
-it('creates a project with a case study', function () {
-    Livewire::test(CreateProject::class)
-        ->fillForm(validFormData([
-            'idea' => 'The idea.',
-            'mission' => 'The mission.',
-            'result' => 'The result.',
-        ]))
-        ->call('create')
-        ->assertHasNoFormErrors();
-
-    $project = Project::where('slug', 'ing-arena')->first();
-
-    expect($project->idea)->toBe('The idea.');
-    expect($project->mission)->toBe('The mission.');
-    expect($project->result)->toBe('The result.');
-});
-
-it('creates a project without a case study', function () {
+it('creates a project', function () {
     Livewire::test(CreateProject::class)
         ->fillForm(validFormData())
         ->call('create')
         ->assertHasNoFormErrors();
 
-    expect(Project::where('slug', 'ing-arena')->first()->idea)->toBeNull();
+    $project = Project::where('slug', 'ing-arena')->first();
+
+    expect($project->title)->toBe('ING Arena');
+    expect($project->tools)->toBe(['Typescript', 'React.js']);
 });
 
 it('rejects a slug that is already used', function () {
@@ -66,11 +52,11 @@ it('keeps its own slug when a project is edited', function () {
     $project = createProject(['slug' => 'ing-arena']);
 
     Livewire::test(EditProject::class, ['record' => $project->getRouteKey()])
-        ->fillForm(['mission' => 'Updated mission.'])
+        ->fillForm(['title' => 'ING Arena Brussels'])
         ->call('save')
         ->assertHasNoFormErrors();
 
-    expect($project->fresh()->mission)->toBe('Updated mission.');
+    expect($project->fresh()->title)->toBe('ING Arena Brussels');
 });
 
 it('requires the basic project fields', function () {

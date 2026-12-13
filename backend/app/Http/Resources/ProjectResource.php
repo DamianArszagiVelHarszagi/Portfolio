@@ -31,21 +31,6 @@ class ProjectResource extends JsonResource
             'year' => $this->year,
             'duration' => $this->duration,
             'team' => $this->team,
-            'idea' => $this->idea,
-            'mission' => $this->mission,
-            'result' => $this->result,
-            'gallery' => $this->galleryUrls(),
         ];
-    }
-
-    private function galleryUrls(): array
-    {
-        $urls = [];
-
-        foreach ($this->gallery ?? [] as $path) {
-            $urls[] = Storage::disk('public')->url($path);
-        }
-
-        return $urls;
     }
 }

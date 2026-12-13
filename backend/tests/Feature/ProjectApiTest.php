@@ -15,32 +15,14 @@ it('lists projects ordered by position', function () {
     expect($response->json('data.1.slug'))->toBe('second');
 });
 
-it('shows a project by slug with its case study and gallery', function () {
-    createProject([
-        'slug' => 'ing-arena',
-        'idea' => 'The idea.',
-        'mission' => 'The mission.',
-        'result' => 'The result.',
-        'gallery' => ['works/gallery/photo-1.webp', 'works/gallery/photo-2.webp'],
-    ]);
+it('shows a project by slug', function () {
+    createProject(['slug' => 'ing-arena', 'title' => 'ING Arena']);
 
     $response = $this->getJson('/api/projects/ing-arena');
 
     $response->assertOk();
-    $response->assertJsonPath('data.idea', 'The idea.');
-    $response->assertJsonPath('data.mission', 'The mission.');
-    $response->assertJsonPath('data.result', 'The result.');
-    expect($response->json('data.gallery'))->toHaveCount(2);
-    expect($response->json('data.gallery.0'))->toEndWith('/storage/works/gallery/photo-1.webp');
-});
-
-it('returns an empty gallery when a project has no photos', function () {
-    createProject();
-
-    $response = $this->getJson('/api/projects/tankcalc');
-
-    $response->assertJsonPath('data.gallery', []);
-    $response->assertJsonPath('data.idea', null);
+    $response->assertJsonPath('data.title', 'ING Arena');
+    $response->assertJsonPath('data.image', null);
 });
 
 it('returns a json 404 for an unknown slug', function () {

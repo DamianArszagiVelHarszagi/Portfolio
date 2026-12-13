@@ -20,10 +20,6 @@ use Illuminate\Database\Eloquent\Model;
     'year',
     'duration',
     'team',
-    'idea',
-    'mission',
-    'result',
-    'gallery',
 ])]
 class Project extends Model
 {
@@ -44,7 +40,6 @@ class Project extends Model
     {
         return [
             'tools' => 'array',
-            'gallery' => 'array',
         ];
     }
 }
